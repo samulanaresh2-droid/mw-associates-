@@ -1,45 +1,103 @@
+
 const menuToggle = document.getElementById('menuToggle');
 const mainNav = document.getElementById('mainNav');
 
-menuToggle.addEventListener('click', () => {
-  const isOpen = mainNav.classList.toggle('open');
-  menuToggle.setAttribute('aria-expanded', String(isOpen));
-  menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
-});
-
-mainNav.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
-    mainNav.classList.remove('open');
-    menuToggle.setAttribute('aria-expanded', 'false');
-    menuToggle.setAttribute('aria-label', 'Open navigation');
+if (menuToggle && mainNav) {
+  menuToggle.addEventListener('click', () => {
+    const isOpen = mainNav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    menuToggle.setAttribute(
+      'aria-label',
+      isOpen ? 'Close navigation' : 'Open navigation'
+    );
   });
-});
 
-document.getElementById('year').textContent = new Date().getFullYear();
+  mainNav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mainNav.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+}
 
-document.getElementById('enquiryForm').addEventListener('submit', event => {
-  event.preventDefault();
-  const form = event.currentTarget;
-  if (!form.reportValidity()) return;
+const year = document.getElementById('year');
+if (year) year.textContent = new Date().getFullYear();
 
-  const data = new FormData(form);
-  const subject = encodeURIComponent('MW Associates website enquiry: ' + data.get('enquiryType'));
-  const body = encodeURIComponent(
-    'Name: ' + data.get('fullName') + '\\n' +
-    'Country: ' + data.get('country') + '\\n' +
-    'Email: ' + data.get('email') + '\\n' +
-    'Enquiry type: ' + data.get('enquiryType') + '\\n\\n' +
-    'Message:\\n' + data.get('message')
-  );
+const form = document.getElementById('enquiryForm');
+const status = document.getElementById('formStatus');
 
-  // Replace this address with MW Associates' verified business email before publishing.
-  const businessEmail = 'ADD_OFFICIAL_EMAIL_HERE';
-  const status = document.getElementById('formStatus');
+if (form && status) {
+  form.addEventListener('submit', function(event) {
+    event.preventDefault();
 
-  if (businessEmail === 'ADD_OFFICIAL_EMAIL_HERE') {
-    status.textContent = 'Preview test: your details passed form validation. Add the official business email in script.js before publishing to enable email submission.';
-    return;
-  }
+    if (!form.reportValidity()) return;
 
-  window.location.href = 'mailto:' + businessEmail + '?subject=' + subject + '&body=' + body;
-});
+    const data = new FormData(form);
+
+    const enquiry = `MW ASSOCIATES
+International Patient Coordination
+Hyderabad, India
+
+Name: ${data.get('fullName')}
+Country: ${data.get('country')}
+Email: ${data.get('email')}
+Enquiry Type: ${data.get('enquiryType')}
+
+Message:
+${data.get('message')}
+
+Regards,
+MW Associates`;
+
+    status.replaceChildren();
+
+    const heading = document.createElement('h3');
+    heading.textContent = 'Your enquiry message is ready!';
+    status.appendChild(heading);
+
+    const preview = document.createElement('pre');
+    preview.textContent = enquiry;
+    preview.style.whiteSpace = 'pre-wrap';
+    preview.style.overflowWrap = 'anywhere';
+    status.appendChild(preview);
+
+    const copyButton = document.createElement('button');
+    copyButton.type = 'button';
+    copyButton.textContent = 'Copy Message';
+    copyButton.className = 'button button-dark';
+
+    copyButton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(enquiry);
+        copyButton.textContent = 'Copied Successfully!';
+      } catch (error) {
+        const area = document.createElement('textarea');
+        area.value = enquiry;
+        status.appendChild(area);
+        area.select();
+        const copied = document.execCommand('copy');
+        area.remove();
+        copyButton.textContent = copied
+          ? 'Copied Successfully!'
+          : 'Please copy manually';
+      }
+    });
+
+    status.appendChild(copyButton);
+
+    const whatsappButton = document.createElement('a');
+    whatsappButton.className = 'button button-gold';
+    whatsappButton.textContent = 'Send via WhatsApp';
+    whatsappButton.href =
+      'https://wa.me/919640948668?text=' +
+      encodeURIComponent(enquiry);
+    whatsappButton.target = '_blank';
+    whatsappButton.rel = 'noopener noreferrer';
+    whatsappButton.style.display = 'inline-block';
+    whatsappButton.style.margin = '10px';
+
+    status.appendChild(whatsappButton);
+
+    status.scrollIntoView({ behavior: 'smooth' });
+  });
+}
