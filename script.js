@@ -47,7 +47,7 @@ Message:
 ${data.get('message')}
 
 Regards,
-MW Associates`;
+MW HEALTHCARE SERVICES`;
 
     status.replaceChildren();
 
