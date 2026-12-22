@@ -34,7 +34,7 @@ if (form && status) {
 
     const data = new FormData(form);
 
-    const enquiry = `MW ASSOCIATES
+    const enquiry = `MW HEALTHCARE SERVICES 
 International Patient Coordination
 Hyderabad, India
 
