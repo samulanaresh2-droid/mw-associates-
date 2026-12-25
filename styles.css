@@ -91,3 +91,74 @@ a{color:inherit;text-decoration:none}
 @media(max-width:850px){.main-nav{gap:16px}.split{gap:40px}.partner-panel{gap:35px;padding:40px}.contact-layout{gap:45px}.hero-stamp{right:7%}}
 @media(max-width:650px){.container{width:calc(100% - 36px)}.site-header{height:70px}.menu-toggle{display:block}.main-nav{display:none;position:absolute;top:70px;left:0;right:0;background:var(--navy);padding:18px;flex-direction:column;align-items:stretch;gap:0;border-top:1px solid #34495d}.main-nav.open{display:flex}.main-nav a{padding:12px 8px}.main-nav .nav-cta{text-align:center;margin-top:8px}.hero{min-height:570px}.hero-inner{padding:75px 0}.hero h1{font-size:43px}.hero-copy{font-size:13px}.hero-stamp{width:85px;height:85px;right:20px;bottom:30px;opacity:.75}.hero-stamp span{font-size:24px}.hero-stamp small{font-size:5px}.hero-note{margin-top:45px}.trust-inner{padding:20px 0;align-items:flex-start;flex-direction:column;gap:10px}.trust-inner>p{margin-bottom:5px}.section{padding:70px 0}.split,.partner-panel,.contact-layout{grid-template-columns:1fr;gap:30px}.section-heading{display:block}.section-heading>p{margin-top:15px}.service-grid{grid-template-columns:1fr}.service-card{min-height:190px}.journey-section{padding:70px 0}.journey-grid{grid-template-columns:1fr 1fr;gap:28px 18px}.partner-panel{padding:28px 20px}.partner-list{padding:25px 20px}.contact-form{padding:24px 18px}.form-row{grid-template-columns:1fr;gap:0}.footer-inner{flex-direction:column;align-items:flex-start}.footer-inner>small{margin-top:5px}}
 @media(max-width:380px){.hero h1{font-size:37px}.journey-grid{grid-template-columns:1fr}.hero-actions .button{width:100%;justify-content:space-between}}
+
+/* MW Healthcare Services Gallery */
+
+.gallery-section {
+  background: #f7f8fa;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 35px;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #10243a;
+  min-height: 260px;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.06);
+}
+
+.gallery-caption {
+  padding: 18px;
+  color: #fff;
+  background: #10243a;
+}
+
+.gallery-caption h3 {
+  color: #d6b36a;
+  margin: 0 0 7px;
+}
+
+.gallery-caption p {
+  margin: 0;
+  font-size: 14px;
+  color: #e2e7ed;
+}
+
+@media (max-width: 768px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .gallery-item {
+    min-height: 200px;
+  }
+
+  .gallery-item img {
+    height: 190px;
+  }
+}
+
+@media (max-width: 480px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}
