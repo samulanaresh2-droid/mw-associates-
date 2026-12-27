@@ -530,6 +530,7 @@ em {
 
 .hero-photo-frame img {
   width: 100%;
+  height: auto;
   aspect-ratio: 4 / 3;
   object-fit: cover;
 }
@@ -1675,6 +1676,15 @@ em {
 
   .menu-toggle {
     display: grid;
+    flex-shrink: 0;
+  }
+
+  .nav-wrap {
+    gap: 12px;
+  }
+
+  .brand {
+    min-width: 0;
   }
 
   .main-nav {
@@ -1683,8 +1693,11 @@ em {
     top: var(--header-height);
     left: 0;
     right: 0;
+    max-height: calc(100dvh - var(--header-height));
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     background: var(--navy);
-    padding: 16px 24px 24px;
+    padding: 16px 24px 28px;
     flex-direction: column;
     align-items: stretch;
     gap: 4px;
@@ -1714,7 +1727,7 @@ em {
   }
 
   .hero {
-    padding: 64px 0 72px;
+    padding: 56px 0 64px;
   }
 
   .hero-layout {
@@ -1723,14 +1736,14 @@ em {
   }
 
   .hero-stamp {
-    width: 86px;
-    height: 86px;
-    right: 14px;
-    top: -22px;
+    width: 82px;
+    height: 82px;
+    right: 12px;
+    top: -20px;
   }
 
   .hero-stamp span {
-    font-size: 22px;
+    font-size: 21px;
   }
 
   .hero-stamp small {
@@ -1768,6 +1781,12 @@ em {
 
   .lightbox-dialog {
     grid-template-columns: 1fr;
+    margin-top: 40px;
+    margin-bottom: 48px;
+  }
+
+  .lightbox-figure img {
+    max-height: 58vh;
   }
 
   .lightbox-nav {
@@ -1789,9 +1808,80 @@ em {
     width: calc(100% - 32px);
   }
 
+  .brand-mark {
+    width: 38px;
+    height: 38px;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .brand-name {
+    font-size: 11.5px;
+    letter-spacing: 1.4px;
+  }
+
+  .brand-name small {
+    font-size: 6.5px;
+    letter-spacing: 0.9px;
+    margin-top: 2px;
+  }
+
+  .menu-toggle {
+    width: 40px;
+    height: 40px;
+  }
+
+  .hero {
+    padding: 44px 0 54px;
+  }
+
+  .hero h1 {
+    font-size: clamp(32px, 9.2vw, 42px);
+  }
+
+  .hero-copy {
+    font-size: 14.5px;
+    margin: 18px 0 26px;
+  }
+
+  .hero-note {
+    margin-top: 28px;
+    font-size: 11.5px;
+  }
+
+  .hero-photo-caption {
+    left: 14px;
+    right: 14px;
+    bottom: 12px;
+  }
+
+  .hero-photo-caption strong {
+    font-size: 15.5px;
+  }
+
+  .hero-stamp {
+    width: 72px;
+    height: 72px;
+    right: 8px;
+    top: -18px;
+  }
+
+  .hero-stamp span {
+    font-size: 19px;
+  }
+
+  .hero-stamp small {
+    font-size: 5px;
+    letter-spacing: 1px;
+  }
+
   .section,
   .journey-section {
-    padding: 68px 0;
+    padding: 60px 0;
+  }
+
+  .section-heading {
+    margin-bottom: 32px;
   }
 
   .trust-inner {
@@ -1817,20 +1907,59 @@ em {
   }
 
   .partner-panel {
-    padding: 32px 22px;
+    padding: 30px 20px;
   }
 
   .partner-list {
-    padding: 26px 22px;
+    padding: 24px 20px;
   }
 
   .contact-form {
-    padding: 26px 20px;
+    padding: 24px 18px;
+  }
+
+  /* 16px prevents iOS Safari from auto-zooming on input focus */
+  .contact-form input,
+  .contact-form select,
+  .contact-form textarea {
+    font-size: 16px;
+  }
+
+  .status-actions .button {
+    width: 100%;
   }
 
   .hero-actions .button {
     width: 100%;
     justify-content: space-between;
+  }
+
+  .faq-trigger {
+    font-size: 16.5px;
+    padding: 18px 2px;
+  }
+
+  .faq-panel-inner p {
+    padding: 0 4px 18px 2px;
+  }
+
+  .lightbox {
+    padding: 14px;
+  }
+
+  .lightbox-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 14px 16px;
+  }
+
+  .lightbox-meta h3 {
+    font-size: 16.5px;
+  }
+
+  .site-footer {
+    padding: 52px 0 132px;
   }
 
   .floating-actions {
@@ -1847,6 +1976,22 @@ em {
     height: 52px;
     padding: 0;
     justify-content: center;
+  }
+}
+
+@media (max-width: 360px) {
+  .brand-name {
+    font-size: 10.5px;
+    letter-spacing: 1px;
+  }
+
+  .brand-name small {
+    font-size: 6px;
+    letter-spacing: 0.7px;
+  }
+
+  .brand {
+    gap: 8px;
   }
 }
 
