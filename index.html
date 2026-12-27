@@ -23,6 +23,14 @@
   <!-- Inline SVG Favicon matching MW brand monogram -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230f3d44'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23c78d75' stroke-width='2'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-size='24' fill='%23e3b5a1'%3EMW%3C/text%3E%3C/svg%3E">
 
+  <!-- Progressive Web App (PWA) -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MW Healthcare">
+
   <!-- Preconnect Google Fonts for faster rendering -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -721,6 +729,10 @@
           <a class="footer-wa-link" href="https://wa.me/919640948668" target="_blank" rel="noopener noreferrer">
             WhatsApp: +91 96409 48668
           </a>
+          <button type="button" id="installAppBtn" class="footer-install-btn" hidden>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span>Install app</span>
+          </button>
         </div>
       </div>
 

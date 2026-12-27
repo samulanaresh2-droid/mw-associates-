@@ -1,0 +1,57 @@
+{
+  "name": "MW Healthcare Services — International Patient Coordination",
+  "short_name": "MW Healthcare",
+  "description": "Independent medical tourism facilitation and international patient coordination in Hyderabad, Telangana, India.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0f3d44",
+  "theme_color": "#0f3d44",
+  "categories": ["medical", "health", "travel"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Make an Enquiry",
+      "short_name": "Enquiry",
+      "description": "Open the enquiry form to prepare a message for MW Healthcare Services.",
+      "url": "./#contact",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Coordination Services",
+      "short_name": "Services",
+      "description": "View hospital, appointment, estimate, and travel coordination services.",
+      "url": "./#services",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Facility Gallery",
+      "short_name": "Gallery",
+      "description": "Explore representative healthcare facilities in Hyderabad.",
+      "url": "./#gallery",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

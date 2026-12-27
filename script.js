@@ -425,4 +425,51 @@
       formStatus.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'nearest' });
     });
   }
+
+  /* ------------------------------------------------------------------------
+     10. Progressive Web App (Service Worker & Install Prompt)
+     ------------------------------------------------------------------------ */
+  if (
+    'serviceWorker' in navigator &&
+    (window.location.protocol === 'https:' ||
+      window.location.hostname === 'localhost' ||
+      window.location.hostname === '127.0.0.1')
+  ) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {
+        // Silent fail so static browsing continues uninterrupted
+      });
+    });
+  }
+
+  const installAppBtn = document.getElementById('installAppBtn');
+  let deferredInstallPrompt = null;
+
+  if (installAppBtn) {
+    window.addEventListener('beforeinstallprompt', (event) => {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+      installAppBtn.hidden = false;
+    });
+
+    installAppBtn.addEventListener('click', async () => {
+      if (!deferredInstallPrompt) return;
+      installAppBtn.disabled = true;
+      try {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+      } catch {
+        // Prompt cancelled or unavailable
+      } finally {
+        deferredInstallPrompt = null;
+        installAppBtn.disabled = false;
+        installAppBtn.hidden = true;
+      }
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      installAppBtn.hidden = true;
+    });
+  }
 })();
